@@ -199,6 +199,38 @@ function validateZipEntries(bytes: Uint8Array): void {
   }
 }
 
+function skillArchive(bytes: Uint8Array) {
+  validateZipEntries(bytes)
+  let total = 0
+  const files = unzipSync(bytes, {
+    filter: (file) => {
+      zipPath(file.name)
+      total += file.originalSize
+      if (total > 256 * 1024 * 1024)
+        throw new SkillInstallError('ZIP 展开内容超过 256 MiB 导入上限')
+      return true
+    },
+  })
+  return files
+}
+
+/** 广场每个条目只接受一项技能，安装仍交给 importSkills。 */
+export function inspectSquareSkill(bytes: Uint8Array, zip: boolean) {
+  let document = bytes
+  if (zip) {
+    const files = skillArchive(bytes)
+    const paths = Object.keys(files).filter((p) => p === 'SKILL.md' || p.endsWith('/SKILL.md'))
+    if (paths.length !== 1) throw new SkillInstallError('每个 ZIP 需要包含一个 SKILL.md')
+    document = files[paths[0]!]!
+  }
+  if (document.length > 1024 * 1024) throw new SkillInstallError('SKILL.md 不能超过 1 MB')
+  const meta = parseSkillFrontmatter(new TextDecoder().decode(document))
+  if (!meta.name || !isSkillDescription(meta.description))
+    throw new SkillInstallError('SKILL.md 需要包含 name 和 description')
+  skillDirectoryName(meta.name)
+  return meta.name
+}
+
 export interface SkillImportResult {
   ok: boolean
   installed: SkillReceipt[]
@@ -221,17 +253,7 @@ export async function importSkills(
         throw new SkillInstallError('技能包必须是目录或 ZIP')
       if (info.size > 128 * 1024 * 1024) throw new SkillInstallError('ZIP 超过 128 MiB 导入上限')
       const bytes = await readFile(root)
-      validateZipEntries(bytes)
-      let total = 0
-      const files = unzipSync(bytes, {
-        filter: (file) => {
-          zipPath(file.name)
-          total += file.originalSize
-          if (total > 256 * 1024 * 1024)
-            throw new SkillInstallError('ZIP 展开内容超过 256 MiB 导入上限')
-          return true
-        },
-      })
+      const files = skillArchive(bytes)
       const parent = dirname(skillLayerRoot(workspace, scope))
       await mkdir(parent, { recursive: true })
       temporary = await mkdtemp(join(parent, '.skill-unpack-'))

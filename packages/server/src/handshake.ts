@@ -137,6 +137,7 @@ export function handleHello(
      * 且只有重连时才会更新。它们由各自的设置页按项目实时读取。
      */
     capabilities: {
+      ...(process.env.QYWORK_LOCAL_SQUARE === '1' ? { localSquare: true } : {}),
       sandbox: sandboxCapability(),
       browser: deps.browser(),
       desktop: deps.desktop(),

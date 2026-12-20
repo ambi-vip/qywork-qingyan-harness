@@ -1,0 +1,49 @@
+name: qywork
+services:
+  qywork:
+    build:
+      context: .
+    image: qywork-local:latest
+    environment:
+      QYWORK_LOCAL_SQUARE: "1"
+    networks: [default, preview]
+    depends_on: [renderer]
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${QYWORK_BIND_ADDRESS:-127.0.0.1}:${QYWORK_PORT:-7717}:7717"
+    volumes:
+      - qywork-data:/data
+      - qywork-workspace:/workspace
+    healthcheck:
+      test: ["CMD", "bun", "-e", "const r = await fetch('http://127.0.0.1:7717/api/health'); if (!r.ok || !(await r.json()).ok) process.exit(1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+  renderer:
+    image: deckivo-renderer:local
+    build:
+      context: .
+      dockerfile: deploy/renderer.Dockerfile
+    networks: [preview]
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1800m
+    pids_limit: 160
+    tmpfs:
+      - /tmp:size=1024m,mode=1777
+networks:
+  preview:
+    internal: true
+volumes:
+  qywork-data:
+  qywork-workspace:

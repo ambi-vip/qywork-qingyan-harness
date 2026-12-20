@@ -1,0 +1,587 @@
+.deckivo-square {
+  --pad: 26px;
+  width: min(1160px, 100%);
+  height: min(800px, 100%);
+  background: var(--bg-raised);
+  color: var(--text-primary);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  font-size: 14px;
+  position: relative;
+}
+.ds-browser:not([hidden]) {
+  position: relative;
+  display: grid;
+  grid-template-columns: 206px 1fr;
+  min-height: 0;
+  flex: 1;
+}
+.ds-main,
+.ds-rail,
+.ds-categories {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.ds-rail {
+  background: var(--bg-sunken);
+  padding: 26px 14px 14px;
+  border-right: 1px solid var(--border-default);
+}
+.deckivo-square
+  :is(
+    h2,
+    header,
+    .ds-bar,
+    .ds-actions,
+    .ds-search,
+    .btn-primary,
+    .btn-ghost,
+    nav button,
+    .ds-switch,
+    .ds-pages,
+    .ds-chip,
+    .ds-publish-types
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.deckivo-square h2 {
+  font-size: 21px;
+  letter-spacing: -0.4px;
+  margin: 0;
+  flex: 1;
+}
+.deckivo-square .ds-rail h2 {
+  font-size: 17px;
+  flex: none;
+  margin: 0 9px 24px;
+}
+.ds-rail :where(h2) span,
+.ds-glyph,
+.ds-quick,
+.ds-switch button,
+.ds-close,
+.ds-pages button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+}
+.ds-rail :where(h2) span {
+  background: var(--text-primary);
+  color: var(--bg-raised);
+}
+.ds-rail nav {
+  display: grid;
+  gap: 3px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ds-rail > nav {
+  flex: none;
+}
+.ds-rail :where(nav) button,
+.ds-publish-types button {
+  border-radius: 8px;
+  padding: 10px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  min-width: 0;
+  font-size: 13px;
+}
+.ds-rail :where(nav) button span,
+.deckivo-square :where(header) strong,
+.ds-copy > * {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ds-rail small {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+.ds-pages button:hover,
+.ds-close:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+.ds-rail :where(nav) button:hover {
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+.ds-rail :where(nav) button[aria-pressed="true"],
+.ds-publish-types button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.ds-categories {
+  margin-top: 18px;
+  border-top: 1px solid var(--border-default);
+  padding-top: 18px;
+}
+.ds-categories h3,
+.ds-categories p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin: 0 10px 10px;
+}
+.ds-categories nav button {
+  padding: 8px 10px;
+}
+.deckivo-square header {
+  padding: 22px var(--pad) 18px;
+}
+.deckivo-square :where(header) strong {
+  flex: 1;
+}
+.deckivo-square :is(.btn-ghost, .btn-primary) {
+  padding: 8px 13px;
+  border-radius: 9px;
+  min-height: 34px;
+  align-self: auto;
+  gap: 6px;
+  white-space: nowrap;
+  justify-content: center;
+}
+.ds-close {
+  color: var(--text-secondary);
+}
+.ds-bar {
+  padding: 0 var(--pad) 18px;
+}
+.ds-search,
+.deckivo-square select,
+.ds-form :is(input, textarea),
+.ds-pages input,
+.ds-filter {
+  border: 1px solid var(--border-default);
+  border-radius: 9px;
+  padding: 9px 12px;
+  color: var(--text-primary);
+  background: var(--bg-raised);
+  font: inherit;
+  min-width: 0;
+}
+.ds-search,
+.ds-bar select,
+.ds-filter {
+  height: 38px;
+  font-size: 13px;
+}
+.ds-search {
+  flex: 1;
+  color: var(--text-secondary);
+}
+.ds-categories .ds-search {
+  flex: none;
+  margin-bottom: 8px;
+  height: 33px;
+}
+.ds-sort {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.ds-sort select {
+  padding-right: 30px;
+  appearance: none;
+  cursor: pointer;
+}
+.ds-sort svg {
+  position: absolute;
+  right: 10px;
+  pointer-events: none;
+}
+.ds-search input {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+  font: inherit;
+}
+.ds-search:focus-within,
+.ds-form :focus,
+.ds-pages input:focus {
+  outline: 1px solid var(--accent);
+}
+.deckivo-square .ds-switch {
+  background: var(--bg-sunken);
+  padding: 3px;
+  border-radius: 9px;
+  gap: 2px;
+}
+.ds-switch button {
+  width: 34px;
+  height: 32px;
+  color: var(--text-secondary);
+}
+.ds-switch button[aria-pressed="true"] {
+  background: var(--bg-raised);
+  color: var(--text-primary);
+  box-shadow: 0 1px 4px #0002;
+  border-radius: 7px;
+}
+.ds-filter {
+  display: none;
+}
+.ds-chip {
+  align-self: flex-start;
+  margin: 0 var(--pad) 14px;
+  padding: 5px 10px;
+  background: var(--bg-sunken);
+  border-radius: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.ds-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 2px var(--pad) 20px;
+  overscroll-behavior: contain;
+}
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ds-card {
+  display: flex;
+  position: relative;
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: background 0.15s;
+}
+.ds-card:hover {
+  background: var(--bg-sunken);
+}
+.ds-open {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  padding: 16px 58px 16px 16px;
+  gap: 14px;
+  color: var(--text-primary);
+}
+.ds-open:focus-visible {
+  outline-offset: -3px;
+}
+.ds-copy {
+  min-width: 0;
+  flex: 1;
+}
+.ds-copy > * {
+  display: block;
+  line-height: 1.55;
+}
+.ds-copy strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.ds-copy p {
+  margin: 3px 0 6px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.ds-copy small {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+.ds-glyph {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #e4efff;
+  color: #2b67b0;
+}
+.ds-card[data-kind="skill"] .ds-glyph {
+  color: #8953c0;
+  background: #f1e9ff;
+}
+.ds-card[data-kind="example"] .ds-glyph {
+  color: #bd651c;
+  background: #fff0dc;
+}
+.ds-card[data-kind="prompt"] .ds-glyph {
+  color: #127865;
+  background: #def6ef;
+}
+.ds-quick {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+.ds-quick:hover {
+  background: var(--text-primary);
+  color: var(--bg-raised);
+}
+.ds-covers {
+  grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr));
+  gap: 16px;
+}
+.ds-covers .ds-open {
+  display: block;
+  padding: 0;
+}
+.ds-covers :is(.ds-glyph, .ds-page) {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+.ds-covers .ds-glyph svg {
+  width: 38px;
+  height: 38px;
+}
+.ds-covers .ds-copy {
+  padding: 14px 54px 14px 14px;
+}
+.ds-covers .ds-quick {
+  top: auto;
+  bottom: 33px;
+  transform: none;
+}
+.ds-pages {
+  padding: 12px var(--pad);
+  border-top: 1px solid var(--border-default);
+  font-size: 13px;
+  color: var(--text-secondary);
+  min-height: 50px;
+}
+.ds-pages span {
+  margin-right: auto;
+}
+.ds-pages input {
+  width: 54px;
+  text-align: center;
+  padding: 4px 6px;
+  margin-right: 4px;
+}
+.ds-pages button:disabled {
+  opacity: 0.35;
+}
+.ds-inner {
+  background: var(--bg-sunken);
+  padding-top: 22px;
+}
+.ds-publish-types {
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.ds-empty {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 64px 0;
+  color: var(--text-secondary);
+}
+.ds-page {
+  display: grid;
+  place-items: center;
+  color: var(--text-tertiary);
+  background: var(--bg-sunken);
+  min-height: 110px;
+}
+
+.ds-page img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+  max-height: 100%;
+}
+.ds-card img {
+  aspect-ratio: 16 / 9;
+}
+.ds-detail,
+.ds-form {
+  margin: auto;
+  max-width: 840px;
+  overflow-wrap: anywhere;
+}
+.ds-detail figure {
+  margin: 22px 0;
+}
+.ds-detail figcaption {
+  margin-top: 8px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+.ds-detail pre {
+  white-space: pre-wrap;
+  user-select: text;
+  background: var(--bg-raised);
+  padding: 18px;
+  font: inherit;
+  line-height: 1.8;
+  border-radius: 10px;
+}
+.ds-actions {
+  flex-wrap: wrap;
+}
+.ds-actions button:last-child {
+  color: var(--danger);
+  margin-left: auto;
+}
+.ds-message {
+  padding: 10px 28px;
+  background: var(--accent-soft);
+  overflow-wrap: anywhere;
+}
+.ds-form {
+  max-width: 590px;
+  display: grid;
+  gap: 16px;
+}
+.ds-form label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.ds-form :is(input, textarea) {
+  width: 100%;
+  resize: vertical;
+  user-select: text;
+  box-sizing: border-box;
+}
+.deckivo-square .ds-form button {
+  justify-self: end;
+}
+
+@media (max-width: 1000px) {
+  .deckivo-square {
+    --pad: 18px;
+  }
+  .ds-browser:not([hidden]) {
+    grid-template-columns: 175px 1fr;
+  }
+  .ds-rail {
+    padding-inline: 10px;
+  }
+  .ds-open {
+    padding: 14px 48px 14px 12px;
+    gap: 10px;
+  }
+  .ds-quick {
+    right: 10px;
+  }
+  .ds-glyph {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-width: 860px) {
+  .ds-grid:not(.ds-covers) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .deckivo-square {
+    --pad: 14px;
+    border-radius: 0;
+    height: 100%;
+  }
+  .ds-browser:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+  }
+  .ds-main {
+    flex: 1;
+  }
+  .ds-rail {
+    padding: 14px var(--pad) 0;
+    border: none;
+    background: var(--bg-raised);
+    flex: none;
+  }
+  .deckivo-square .ds-rail h2 {
+    margin: 0 0 14px;
+  }
+  .ds-rail > nav {
+    display: flex;
+    gap: 4px;
+  }
+  .ds-rail > nav button {
+    font-size: 12px;
+    padding: 8px 5px;
+    flex: 1;
+    justify-content: center;
+  }
+  .ds-rail > nav :is(svg, small),
+  .ds-categories,
+  .deckivo-square .ds-main header h2 {
+    display: none;
+  }
+  .ds-main header {
+    position: absolute;
+    top: 12px;
+    right: var(--pad);
+    padding: 0;
+  }
+  .ds-categories.ds-expanded {
+    display: flex;
+    position: absolute;
+    top: 198px;
+    left: var(--pad);
+    right: var(--pad);
+    max-height: calc(100% - 208px);
+    background: var(--bg-raised);
+    z-index: 2;
+    margin: 0;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    padding: 12px;
+    border: 1px solid var(--border-default);
+  }
+  .deckivo-square .ds-bar {
+    padding-block: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ds-bar .ds-search {
+    flex-basis: 100%;
+  }
+  .ds-filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .deckivo-square .ds-switch {
+    margin-left: auto;
+  }
+  .ds-grid {
+    gap: 9px;
+  }
+  .ds-pages {
+    padding-block: 8px;
+  }
+  .deckivo-square .ds-actions,
+  .deckivo-square .ds-publish-types {
+    gap: 4px;
+  }
+  .ds-publish-types button {
+    padding: 8px 5px;
+    font-size: 12px;
+  }
+}

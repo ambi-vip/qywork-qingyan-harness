@@ -460,7 +460,7 @@ export function serve(opts: ServeOptions) {
               : null
           },
           squarePort: (workspaceRoot: string) =>
-            cloud.hasKey()
+            process.env.QYWORK_LOCAL_SQUARE !== '1' && cloud.hasKey()
               ? squarePort({ account: cloud, config: opts.config, workspaceRoot, office })
               : null,
         }

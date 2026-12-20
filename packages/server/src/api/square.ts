@@ -19,6 +19,7 @@ import { CanvasFailure } from '../canvas/docs.ts'
 import { CloudAccountError } from '../cloud/account.ts'
 import { SquareFileError, squareFileResponse } from '../square/files.ts'
 import { installSquareItem, markInstalled, uninstallSquareItem } from '../square/install.ts'
+import { localSquare } from '../square/local.ts'
 import { inspectPublishSource, parsePublishSource, publishToSquare } from '../square/publish.ts'
 import { type ApiHandler, json } from './types.ts'
 
@@ -110,6 +111,7 @@ function eventStream<E>(
 
 export const handleSquareApi: ApiHandler = async (url, req, d) => {
   if (!url.pathname.startsWith(PREFIX)) return null
+  if (process.env.QYWORK_LOCAL_SQUARE === '1') return localSquare(url, req, d.workspaceRoot)
   const account = d.cloud
   if (!account) return json({ error: 'unavailable', message: '未配置云端服务' }, 404)
   const rest = url.pathname.slice(PREFIX.length)

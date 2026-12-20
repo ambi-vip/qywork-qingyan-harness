@@ -30,6 +30,7 @@ const SettingsDialog = lazy(() =>
 )
 // 账号弹窗同样仅在打开时下载。
 const AccountDialog = lazy(() => import('./components/account/AccountDialog.tsx'))
+const LocalSquare = lazy(() => import('./components/square/LocalSquare.tsx'))
 const SquareDialog = lazy(() => import('./components/square/SquareDialog.tsx'))
 const CanvasPicker = lazy(() =>
   import('./components/canvas/CanvasPicker.tsx').then((m) => ({ default: m.CanvasPicker })),
@@ -83,7 +84,12 @@ import {
   workspace,
 } from './lib/store/index.ts'
 import { releaseNotesShown, showReleaseNotesOnce } from './lib/store/release-notes.ts'
-import { setSquareOpen, squareAvailable, squareOpen } from './lib/store/square.ts'
+import {
+  localSquareEnabled,
+  setSquareOpen,
+  squareAvailable,
+  squareOpen,
+} from './lib/store/square.ts'
 
 /**
  * 正文中的链接在右侧面板打开：有内置浏览器时打开真实网页，否则打开网页预览；
@@ -473,7 +479,9 @@ export function App() {
       </Show>
       <Show when={squareOpen() && squareAvailable()}>
         <Suspense>
-          <SquareDialog />
+          <Show when={localSquareEnabled()} fallback={<SquareDialog />}>
+            <LocalSquare />
+          </Show>
         </Suspense>
       </Show>
       <Show when={canvasPickerOpen()}>
@@ -493,7 +501,9 @@ export function App() {
           <AnnouncementsDialog />
         </Suspense>
       </Show>
-      <LoginGate />
+      <Show when={!localSquareEnabled()}>
+        <LoginGate />
+      </Show>
     </div>
   )
 }

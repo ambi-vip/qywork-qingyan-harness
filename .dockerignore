@@ -1,0 +1,17 @@
+.git
+.agents
+.aws
+.codex
+.claude
+.tmp
+.env
+.env.*
+**/node_modules
+**/dist
+**/target
+**/__pycache__
+**/*.tsbuildinfo
+**/*.sqlite3*
+.qywork
+reports
+apps/desktop/src-tauri/bin

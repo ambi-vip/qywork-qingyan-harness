@@ -19,13 +19,14 @@ import { sessionSignal } from '../session.ts'
 import { client } from './client.ts'
 import { cloudState } from './cloud.ts'
 import { explainApiError } from './settings.ts'
+import { state } from './state.ts'
 
 /** 创作广场弹窗是否打开。与账号弹窗相同，整页刷新后恢复。 */
 export const [squareOpen, setSquareOpen] = sessionSignal<boolean>('qywork.square.open', false)
 
-/** 创作广场可以打开：已登录。未登录时入口打开登录窗口，弹窗不显示。 */
+export const localSquareEnabled = () => state.capabilities?.localSquare === true
 export function squareAvailable(): boolean {
-  return cloudState()?.state === 'signed_in'
+  return localSquareEnabled() || cloudState()?.state === 'signed_in'
 }
 
 export interface SquarePage {
